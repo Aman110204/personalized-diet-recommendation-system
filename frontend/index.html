@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Indian Personalized Diet Recommendation</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar">
+    <div class="logo">🥗</div>
+
+    <button onclick="showPage('dashboard')" title="Dashboard">🏠</button>
+    <button onclick="showPage('progress')" title="Progress">📈</button>
+    <button onclick="showPage('history')" title="Diet History">📅</button>
+</div>
+
+<!-- ================= MAIN CONTENT ================= -->
+<div class="main-content">
+
+    <!-- ================= DASHBOARD PAGE ================= -->
+    <section id="dashboard" class="page active">
+
+        <div class="container">
+            <h1>Indian Personalized Diet Recommendation System</h1>
+
+            <!-- ================= USER DETAILS ================= -->
+            <div class="card">
+                <h2>User Details</h2>
+
+                <form id="dietForm">
+
+                    <input type="hidden" id="user_id">
+
+                    <div class="grid">
+                        <input type="text" id="user_name" placeholder="Your Name" required>
+                        <input type="number" id="age" placeholder="Age" required>
+                    </div>
+
+                    <div class="grid">
+                        <input type="number" id="height" placeholder="Height (cm)" required>
+                        <input type="number" id="weight" placeholder="Weight (kg)" required>
+                    </div>
+
+                    <div class="grid">
+                        <select id="gender" required>
+                            <option value="" disabled selected>Gender</option>
+                            <option value="1">Male</option>
+                            <option value="0">Female</option>
+                        </select>
+
+                        <select id="activity" required>
+                            <option value="" disabled selected>Activity Level</option>
+                            <option value="0">Low Activity</option>
+                            <option value="1">Medium Activity</option>
+                            <option value="2">High Activity</option>
+                        </select>
+                    </div>
+
+                    <h3>Meal Preference</h3>
+                    <select id="meal_pref" required>
+                        <option value="veg">Vegetarian</option>
+                        <option value="non_veg">Non-Vegetarian</option>
+                        <option value="eggetarian">Eggetarian</option>
+                    </select>
+
+                    <h3>Diet Goal</h3>
+                    <select id="diet_goal" required>
+                        <option value="auto">Auto (ML Predicted)</option>
+                        <option value="weight_loss">Weight Loss</option>
+                        <option value="maintenance">Maintenance</option>
+                        <option value="weight_gain">Weight Gain</option>
+                    </select>
+
+                    <h3>Health Conditions</h3>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="health" value="diabetes"> Diabetes</label>
+                        <label><input type="checkbox" name="health" value="hypertension"> Hypertension</label>
+                        <label><input type="checkbox" name="health" value="thyroid"> Thyroid</label>
+                        <label><input type="checkbox" name="health" value="pcos"> PCOS</label>
+                    </div>
+
+                    <button type="submit">Generate Diet Plan</button>
+                </form>
+            </div>
+
+            <div id="output" class="card">
+                <h2>Diet Plan</h2>
+                <p>No diet generated yet.</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ================= PROGRESS PAGE ================= -->
+    <section id="progress" class="page">
+        <div class="card soft-card">
+            <h2>User Progress</h2>
+            <p id="progressUserInfo"></p>
+
+            <canvas id="weightChart"></canvas>
+            <canvas id="bmiChart" style="margin-top:30px;"></canvas>
+        </div>
+    </section>
+
+    <!-- ================= HISTORY PAGE ================= -->
+    <section id="history" class="page">
+        <div class="card soft-card">
+            <h2>Previous Diet Plans</h2>
+            <p id="historyUserInfo"></p>
+
+            <!-- ✅ ONLY ONE dietHistory DIV -->
+            <div id="dietHistory">
+                <p>No previous diets available.</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+/* ===== GLOBAL RESET ===== */
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: rgba(144, 238, 144, 0.7); /* light green, 70% */
+    min-height: 100vh;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 10px;
+}
+
+/* ===== PAGE TITLE ===== */
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #1f4d1f;
+}
+
+/* ===== CARD LAYOUT ===== */
+.card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== SECTION TITLES ===== */
+.card h2, .card h3 {
+    margin-top: 0;
+    color: #2f6f2f;
+}
+
+/* ===== GRID SYSTEM ===== */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+/* ===== INPUTS ===== */
+input, select, button {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+input:disabled, select:disabled {
+    background: #f0f0f0;
+    cursor: not-allowed;
+}
+
+/* ===== CHECKBOX GROUP ===== */
+.checkbox-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.checkbox-group label {
+    font-size: 14px;
+}
+
+/* ===== BUTTON ===== */
+button {
+    background: #2f8f2f;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #256f25;
+}
+
+/* ===== OUTPUT SECTION ===== */
+#output h3 {
+    color: #1f4d1f;
+    margin-bottom: 10px;
+}
+
+#output h4 {
+    margin-bottom: 5px;
+    color: #2f6f2f;
+}
+
+#output ul {
+    padding-left: 20px;
+    margin-top: 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 70px;
+    height: 100vh;
+    background: #2f6f2f;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 15px;
+}
+
+.sidebar .logo {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.sidebar button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px;
+    margin: 15px 0;
+    cursor: pointer;
+}
+
+.sidebar button:hover {
+    transform: scale(1.1);
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+    margin-left: 90px;
+    padding: 20px;
+}
+
+/* ===== PAGE HANDLING ===== */
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* ===== SOFT CARD COLOR ===== */
+.soft-card {
+    background: rgba(224, 245, 224, 0.85); /* light mint green */
+}
+
+/* ===== FIX CANVAS SIZE ===== */
+canvas {
+    max-width: 100%;
+    margin-top: 20px;
+}
