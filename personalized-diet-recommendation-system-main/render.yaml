@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: nutriguide-api
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: APP_NAME
+        value: NutriGuide Pro
+      - key: APP_VERSION
+        value: 1.1.0
+      - key: APP_DESCRIPTION
+        value: Multi-role personalized diet recommendation platform
+      - key: API_HOST
+        value: 0.0.0.0
+      - key: API_PORT
+        value: 10000
+      - key: DATABASE_URL
+        fromDatabase:
+          name: nutriguide-db
+          property: connectionString
+      - key: CORS_ALLOW_ORIGINS
+        sync: false
+      - key: CORS_ALLOW_CREDENTIALS
+        value: false
+      - key: MODEL_PATH
+        value: models/diet_model.h5
+      - key: SCALER_PATH
+        value: models/feature_scaler.joblib
+      - key: ADMIN_SIGNUP_KEY
+        sync: false
+      - key: JWT_SECRET_KEY
+        sync: false
+
+databases:
+  - name: nutriguide-db
+    databaseName: nutriguide
+    user: nutriguide_user
+    plan: free

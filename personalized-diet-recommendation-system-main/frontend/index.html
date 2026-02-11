@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriGuide Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="topbar">
+        <div class="brand">NutriGuide Pro</div>
+        <div class="session">
+            <span id="sessionLabel">Guest</span>
+            <button id="logoutBtn" class="ghost-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <div id="authPage" class="auth-wrap">
+        <div class="auth-card">
+            <h1>Welcome to NutriGuide Pro</h1>
+            <p>Personalized diet care with user, doctor, and admin portals.</p>
+            <div class="auth-grid">
+                <form id="loginForm" class="card">
+                    <h2>Login</h2>
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+
+                <form id="registerForm" class="card">
+                    <h2>Register</h2>
+                    <input type="text" id="registerName" placeholder="Full Name" required>
+                    <input type="email" id="registerEmail" placeholder="Email" required>
+                    <input type="password" id="registerPassword" placeholder="Password (min 8)" required>
+                    <select id="registerRole">
+                        <option value="user">User</option>
+                        <option value="doctor">Doctor</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                    <input type="password" id="registerSignupKey" placeholder="Staff signup key (doctor/admin only)">
+                    <button type="submit">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="appShell" class="app-shell hidden">
+        <aside class="sidebar">
+            <button data-page="dashboard" class="nav-btn">Dashboard</button>
+            <button data-page="progress" class="nav-btn user-only">Progress</button>
+            <button data-page="history" class="nav-btn user-only">History</button>
+            <button data-page="preferences" class="nav-btn user-only">Preferences</button>
+            <button data-page="changeDiet" class="nav-btn user-only">Change Diet</button>
+            <button data-page="doctorPanel" class="nav-btn staff-only">Doctor Panel</button>
+            <button data-page="adminPanel" class="nav-btn admin-only">Admin Panel</button>
+        </aside>
+
+        <main class="main-content">
+            <section id="dashboard" class="page active">
+                <div class="container">
+                    <h2>User Dashboard</h2>
+                    <div class="dashboard-grid">
+                        <div class="card form-card user-only">
+                            <h3>Generate/Update Diet</h3>
+                            <form id="dietForm">
+                                <div class="grid">
+                                    <input type="text" id="user_name" placeholder="Name" required>
+                                    <input type="number" id="age" placeholder="Age" required>
+                                </div>
+                                <div class="grid">
+                                    <input type="number" id="height" placeholder="Height (cm)" required>
+                                    <input type="number" id="weight" placeholder="Weight (kg)" required>
+                                </div>
+                                <div class="grid">
+                                    <select id="gender" required>
+                                        <option value="" disabled selected>Gender</option>
+                                        <option value="1">Male</option>
+                                        <option value="0">Female</option>
+                                    </select>
+                                    <select id="activity" required>
+                                        <option value="" disabled selected>Activity</option>
+                                        <option value="0">Low</option>
+                                        <option value="1">Medium</option>
+                                        <option value="2">High</option>
+                                    </select>
+                                </div>
+                                <select id="meal_pref" required>
+                                    <option value="veg">Vegetarian</option>
+                                    <option value="non_veg">Non-Vegetarian</option>
+                                    <option value="eggetarian">Eggetarian</option>
+                                </select>
+                                <select id="diet_goal" required>
+                                    <option value="auto">Auto (ML Predicted)</option>
+                                    <option value="weight_loss">Weight Loss</option>
+                                    <option value="maintenance">Maintenance</option>
+                                    <option value="weight_gain">Weight Gain</option>
+                                </select>
+                                <div class="checkbox-group">
+                                    <label><input type="checkbox" name="health" value="diabetes"> Diabetes</label>
+                                    <label><input type="checkbox" name="health" value="hypertension"> Hypertension</label>
+                                    <label><input type="checkbox" name="health" value="thyroid"> Thyroid</label>
+                                    <label><input type="checkbox" name="health" value="pcos"> PCOS</label>
+                                </div>
+                                <input type="text" id="preferredFoods" placeholder="Preferred foods (comma separated)">
+                                <input type="text" id="dislikedFoods" placeholder="Disliked foods (comma separated)">
+                                <button type="submit">Generate Diet Plan</button>
+                            </form>
+                        </div>
+                        <div id="output" class="card">
+                            <h3>Diet Plan</h3>
+                            <p>No diet generated yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="progress" class="page">
+                <div class="container">
+                    <div class="card">
+                        <h2>User Progress</h2>
+                        <p id="progressUserInfo"></p>
+                        <canvas id="weightChart"></canvas>
+                        <canvas id="bmiChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="history" class="page">
+                <div class="container">
+                    <div class="card">
+                        <h2>Diet History</h2>
+                        <div id="dietHistory"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="preferences" class="page">
+                <div class="container">
+                    <div class="card">
+                        <h2>Update Preferences</h2>
+                        <form id="preferencesForm">
+                            <select id="prefMealPreference">
+                                <option value="">Keep current meal preference</option>
+                                <option value="veg">Vegetarian</option>
+                                <option value="non_veg">Non-Vegetarian</option>
+                                <option value="eggetarian">Eggetarian</option>
+                            </select>
+                            <input type="text" id="prefFoods" placeholder="Preferred foods (comma separated)">
+                            <input type="text" id="disFoods" placeholder="Disliked foods (comma separated)">
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" name="pref_health" value="diabetes"> Diabetes</label>
+                                <label><input type="checkbox" name="pref_health" value="hypertension"> Hypertension</label>
+                                <label><input type="checkbox" name="pref_health" value="thyroid"> Thyroid</label>
+                                <label><input type="checkbox" name="pref_health" value="pcos"> PCOS</label>
+                            </div>
+                            <button type="submit">Save Preferences</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <section id="changeDiet" class="page">
+                <div class="container">
+                    <div class="card">
+                        <h2>Request Diet Goal Change</h2>
+                        <form id="changeDietForm">
+                            <select id="requestedGoal" required>
+                                <option value="weight_loss">Weight Loss</option>
+                                <option value="maintenance">Maintenance</option>
+                                <option value="weight_gain">Weight Gain</option>
+                            </select>
+                            <textarea id="changeReason" rows="4" placeholder="Enter valid reason (min 15 characters)" required></textarea>
+                            <button type="submit">Submit Request</button>
+                        </form>
+                        <div id="changeDietStatus"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="doctorPanel" class="page">
+                <div class="container">
+                    <div class="card">
+                        <h2>Doctor Panel</h2>
+                        <button onclick="loadChangeRequests()">Refresh Requests</button>
+                        <div id="doctorRequests"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="adminPanel" class="page">
+                <div class="container">
+                    <div class="card">
+                        <h2>Admin Panel</h2>
+                        <button onclick="loadAdminOverview()">Refresh Overview</button>
+                        <button onclick="runAutoRefresh()">Run Auto Diet Refresh</button>
+                        <div id="adminOverview"></div>
+                        <h3>Users</h3>
+                        <button onclick="loadAdminUsers()">Load Users</button>
+                        <div id="adminUsers"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        window.DIET_API_BASE_URL = window.DIET_API_BASE_URL || "";
+    </script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
